@@ -1,0 +1,9 @@
+{
+  "name": "Granny's Big Shop",
+  "short_name": "Granny Shop",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#15211a",
+  "theme_color": "#15211a",
+  "description": "A chaotic supermarket trolley arcade game starring Margaret."
+}

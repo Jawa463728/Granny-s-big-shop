@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#15211a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Granny's Big Shop</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="shell">
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="small">LIST</div>
+        <div id="listCount">0 / 7</div>
+      </div>
+      <div class="hud-center">
+        <div id="alert">VALUED CUSTOMER</div>
+        <div id="anger">MILDLY IRRITATED</div>
+      </div>
+      <div class="hud-right">
+        <div class="small">SCORE</div>
+        <div id="score">0</div>
+      </div>
+    </div>
+
+    <div id="buttons" class="hidden">
+      <button id="whack" class="action">🦯 WHACK</button>
+      <button id="apple" class="action">🍎 <span id="appleCount">0</span></button>
+    </div>
+
+    <button id="sound" aria-label="Toggle sound">🔊</button>
+
+    <section id="menu" class="panel show">
+      <div class="kicker">SATURDAY MORNING</div>
+      <h1>GRANNY'S<br><span>BIG SHOP</span></h1>
+      <p>Margaret, 82. Seven items. One trolley. Absolutely no patience.</p>
+      <button id="play" class="primary">START THE SHOP</button>
+      <div class="best">BEST SCORE <strong id="best">0</strong></div>
+
+      <div class="instructions">
+        <div><b>STEER</b><span>Drag to push Margaret and her trolley around the supermarket.</span></div>
+        <div><b>SHOP</b><span>Collect everything on Margaret's list and reach the checkout.</span></div>
+        <div><b>CHAOS</b><span>Crash displays, whack blockers with the stick, and throw apples when needed.</span></div>
+      </div>
+    </section>
+
+    <section id="over" class="panel">
+      <div class="kicker">RECEIPT PRINTED</div>
+      <h2>MARGARET'S<br>RECEIPT</h2>
+      <div id="receipt" class="receipt"></div>
+      <div id="newBest" class="newbest hidden">NEW BEST</div>
+      <button id="again" class="primary">SHOP AGAIN</button>
+      <button id="back" class="secondary">BACK TO MENU</button>
+    </section>
+
+    <div id="introText" class="introText hidden"></div>
+    <div id="toast"></div>
+    <div id="tannoy" class="tannoy"></div>
+    <div id="checkoutOverlay" class="checkoutOverlay hidden">
+      <div class="checkoutTitle">CHECKOUT 3</div>
+      <div class="checkoutBelt"><div id="checkoutItems" class="checkoutItems"></div></div>
+      <div id="checkoutStatus" class="checkoutStatus">Please place your items on the belt.</div>
+    </div>
+    <div id="flash"></div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
